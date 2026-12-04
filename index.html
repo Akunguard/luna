@@ -54,5 +54,17 @@ function loadDiary(){let arr=JSON.parse(localStorage.getItem('lunaDiary')||'[]')
 function calcCycle(){let d=document.getElementById('lastDate').value;let len=parseInt(document.getElementById('cycleLen').value)||28;if(!d)return alert('Isi tanggal dulu ya!');let date=new Date(d);date.setDate(date.getDate()+len);document.getElementById('cycleResult').innerHTML='<b>Prediksi haid berikutnya:</b> '+date.toLocaleDateString('id-ID')+' 💕'}
 loadDiary();
 </script>
+  <!-- MUSIK BUAT ADEK -->
+<div style="padding:15px; background:#fff0f5; border-radius:15px; margin:10px;">
+  <h3>🎵 Musik Buat Adek</h3>
+  <select id="pilihLagu" onchange="document.getElementById('playerLagu').src=this.value; document.getElementById('playerLagu').play()" style="width:100%; padding:12px; border-radius:10px;">
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">🎧 Lofi Santai</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">💔 Pop Galau</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">💃 K-Pop Semangat</option>
+    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3">🔥 TikTok Viral</option>
+  </select>
+  <br><br>
+  <audio id="playerLagu" controls style="width:100%"></audio>
+</div>
 </body>
 </html>
