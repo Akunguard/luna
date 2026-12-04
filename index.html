@@ -54,7 +54,7 @@ function loadDiary(){let arr=JSON.parse(localStorage.getItem('lunaDiary')||'[]')
 function calcCycle(){let d=document.getElementById('lastDate').value;let len=parseInt(document.getElementById('cycleLen').value)||28;if(!d)return alert('Isi tanggal dulu ya!');let date=new Date(d);date.setDate(date.getDate()+len);document.getElementById('cycleResult').innerHTML='<b>Prediksi haid berikutnya:</b> '+date.toLocaleDateString('id-ID')+' 💕'}
 loadDiary();
 </script>
-  <!-- MUSIK BUAT ADEK -->
+  <!-- MUSIK luna -->
 <div style="padding:15px; background:#fff0f5; border-radius:15px; margin:10px;">
   <h3>🎵 Musik Buat Adek</h3>
   <select id="pilihLagu" onchange="document.getElementById('playerLagu').src=this.value; document.getElementById('playerLagu').play()" style="width:100%; padding:12px; border-radius:10px;">
