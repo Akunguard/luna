@@ -160,16 +160,62 @@ loadDiary();
 <div class="boneka panda-pos" onclick="suaraPanda()">🐼</div>
 <div class="boneka beruang-pos" onclick="suaraBeruang()">🐻‍❄️</div>
 <div class="boneka bunga-pos">🌸</div>
-
 <script>
 function suaraPanda(){
-  let u = new SpeechSynthesisUtterance("Hai cantik! Semangat ya! Kamu hebat!");
-  u.lang = "id-ID"; u.pitch = 1.8; u.rate = 1.1;
+  speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance("Hai cantik, semangat ya, kamu hebat banget hari ini!");
+  u.lang = "id-ID"; u.pitch = 1.1; u.rate = 0.9;
+  let voices = speechSynthesis.getVoices();
+  let v = voices.find(x=>x.lang.includes("id"));
+  if(v) u.voice = v;
   speechSynthesis.speak(u);
 }
 function suaraBeruang(){
-  let u = new SpeechSynthesisUtterance("Peluk jauh buat kamu! Jangan sedih lagi ya!");
-  u.lang = "id-ID"; u.pitch = 1.5; u.rate = 1.1;
+  speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance("Peluk jauh buat kamu, jangan sedih lagi ya!");
+  u.lang = "id-ID"; u.pitch = 1.0; u.rate = 0.9;
+  let voices = speechSynthesis.getVoices();
+  let v = voices.find(x=>x.lang.includes("id"));
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+</script><script>
+function suaraPanda(){
+  speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance("Hai cantik, semangat ya, kamu hebat banget hari ini!");
+  u.lang = "id-ID"; u.pitch = 1.1; u.rate = 0.9;
+  let voices = speechSynthesis.getVoices();
+  let v = voices.find(x=>x.lang.includes("id"));
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function suaraBeruang(){
+  speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance("Peluk jauh buat kamu, jangan sedih lagi ya!");
+  u.lang = "id-ID"; u.pitch = 1.0; u.rate = 0.9;
+  let voices = speechSynthesis.getVoices();
+  let v = voices.find(x=>x.lang.includes("id"));
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+</script>
+  <script>
+function suaraPanda(){
+  speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance("Hai cantik, semangat ya, kamu hebat banget hari ini!");
+  u.lang = "id-ID"; u.pitch = 1.1; u.rate = 0.9;
+  let voices = speechSynthesis.getVoices();
+  let v = voices.find(x=>x.lang.includes("id"));
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function suaraBeruang(){
+  speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance("Peluk jauh buat kamu, jangan sedih lagi ya!");
+  u.lang = "id-ID"; u.pitch = 1.0; u.rate = 0.9;
+  let voices = speechSynthesis.getVoices();
+  let v = voices.find(x=>x.lang.includes("id"));
+  if(v) u.voice = v;
   speechSynthesis.speak(u);
 }
 </script>
