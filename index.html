@@ -139,34 +139,27 @@ loadDiary();
   <br><br>
   <audio id="playerLagu" controls style="width:100%"></audio>
 </div>
-  <!-- TEMEN LUCU LUNA -->
+  <!-- BONEKA MELAYANG -->
 <style>
-.mascots{
-  display:flex; justify-content:center; gap:12px;
-  font-size:42px; margin-top:18px;
+.boneka{
+  position:fixed; bottom:15px; z-index:999;
+  width:68px; height:68px; border-radius:50%;
+  background:#fff; display:flex; align-items:center; justify-content:center;
+  font-size:48px; box-shadow:0 6px 15px rgba(0,0,0,0.2);
+  border:3px solid #ffc0d9;
+  animation: melayang 2.5s ease-in-out infinite;
 }
-.panda{ animation: wave 1.2s infinite; display:inline-block; }
-.bear{ animation: blink 2.5s infinite; display:inline-block; }
-.flower{ animation: sway 2s infinite; display:inline-block; }
-@keyframes wave{
-  0%,100%{ transform: rotate(0deg); }
-  50%{ transform: rotate(20deg) translateY(-5px); }
-}
-@keyframes blink{
-  0%,90%,100%{ transform: scale(1); }
-  95%{ transform: scale(1.15) rotate(-5deg); }
-}
-@keyframes sway{
-  0%,100%{ transform: rotate(-10deg); }
-  50%{ transform: rotate(10deg); }
+.panda-pos{ left:12px; }
+.beruang-pos{ right:12px; animation-delay:0.5s; }
+.bunga-pos{ left:50%; transform:translateX(-50%); width:45px; height:45px; font-size:28px; bottom:25px; }
+@keyframes melayang{
+  0%,100%{ transform: translateY(0px) rotate(-3deg); }
+  50%{ transform: translateY(-12px) rotate(3deg); }
 }
 </style>
-
-<div class="mascots">
-  <span class="flower">🌸</span>
-  <span class="panda">🐼</span>
-  <span class="bear">🧸</span>
-  <span class="flower">🌷</span>
+<div class="boneka panda-pos">🐼</div>
+<div class="boneka beruang-pos">🐻‍❄️</div>
+<div class="boneka bunga-pos">🌸</div>
 </div>
 <p style="text-align:center; font-size:13px; color:#ff8fb3; margin-top:2px;">Luna ditemenin Panda & Beruang 💕</p>
 <!-- SELESAI -->
