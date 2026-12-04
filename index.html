@@ -139,5 +139,36 @@ loadDiary();
   <br><br>
   <audio id="playerLagu" controls style="width:100%"></audio>
 </div>
+  <!-- TEMEN LUCU LUNA -->
+<style>
+.mascots{
+  display:flex; justify-content:center; gap:12px;
+  font-size:42px; margin-top:18px;
+}
+.panda{ animation: wave 1.2s infinite; display:inline-block; }
+.bear{ animation: blink 2.5s infinite; display:inline-block; }
+.flower{ animation: sway 2s infinite; display:inline-block; }
+@keyframes wave{
+  0%,100%{ transform: rotate(0deg); }
+  50%{ transform: rotate(20deg) translateY(-5px); }
+}
+@keyframes blink{
+  0%,90%,100%{ transform: scale(1); }
+  95%{ transform: scale(1.15) rotate(-5deg); }
+}
+@keyframes sway{
+  0%,100%{ transform: rotate(-10deg); }
+  50%{ transform: rotate(10deg); }
+}
+</style>
+
+<div class="mascots">
+  <span class="flower">🌸</span>
+  <span class="panda">🐼</span>
+  <span class="bear">🧸</span>
+  <span class="flower">🌷</span>
+</div>
+<p style="text-align:center; font-size:13px; color:#ff8fb3; margin-top:2px;">Luna ditemenin Panda & Beruang 💕</p>
+<!-- SELESAI -->
 </body>
 </html>
