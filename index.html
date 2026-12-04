@@ -1,22 +1,58 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Untuk Luna</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUNA - Teman Cewek</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#fff0f5;text-align:center;padding:40px 20px}
-h1{color:#ff5c8a;font-size:38px}
-p{color:#555;font-size:18px;line-height:1.6}
-.box{background:white;padding:25px;border-radius:20px;max-width:400px;margin:20px auto;box-shadow:0 10px 25px rgba(0,0,0,0.1)}
-button{background:#ff5c8a;color:white;border:none;padding:12px 20px;border-radius:20px;font-size:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#fff5f8;color:#333}
+header{background:#ff6b9d;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.tabs{display:flex;overflow-x:auto;background:#fff;padding:8px;gap:8px;position:sticky;top:68px;z-index:9;border-bottom:1px solid #ffe0ea}
+.tabs button{white-space:nowrap;border:0;background:#ffeef4;padding:9px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#ff6b9d;color:#fff}
+.page{display:none;padding:16px;max-width:600px;margin:auto;padding-bottom:60px}.page.active{display:block}
+.card{background:#fff;border:1px solid #ffe0ea;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+h2{font-size:18px;margin:0 0 8px}p{font-size:14px;line-height:1.6}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ffd0dd;border-radius:12px;margin:6px 0;font-size:14px}
+.btn{background:#ff6b9d;color:#fff;border:0;padding:12px;border-radius:12px;width:100%;font-weight:800;cursor:pointer;margin-top:6px}
+.btn2{background:#fff;color:#ff6b9d;border:2px solid #ff6b9d;padding:10px;border-radius:12px;width:100%;font-weight:700;cursor:pointer;margin-top:6px}
+.chatbox{height:280px;overflow-y:auto;background:#fff7fa;border-radius:12px;padding:10px}
+.msg{padding:9px 11px;border-radius:12px;margin:6px 0;font-size:14px;max-width:85%}.me{background:#ff6b9d;color:#fff;margin-left:auto}.luna{background:#ffeef4}
+.moodrow{display:flex;gap:8px;flex-wrap:wrap}.moodrow button{flex:1;border:0;padding:12px;border-radius:12px;font-size:18px;cursor:pointer;background:#fff0f5}
+.small{font-size:12px;color:#888}.tag{display:inline-block;background:#ffeef4;padding:6px 10px;border-radius:20px;font-size:12px;margin:3px}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>Hai, Luna! 🌙</h1>
-<p>Ini web spesial buat kamu.<br>Dibikin pake HP doang, tapi dari hati.</p>
-<button onclick="alert('Luna emang keren!')">Pencet Aku!</button>
-<p>Dari Akunguard 💖</p>
+<header><h1>🌙 LUNA</h1><p>Teman Cewek - Curhat, Mood, Diary & Self-Care</p></header>
+<div class="tabs">
+<button class="active" onclick="show('home',this)">🏠 Home</button>
+<button onclick="show('chat',this)">💬 Chat Luna</button>
+<button onclick="show('mood',this)">💖 Mood</button>
+<button onclick="show('diary',this)">
+  <button onclick="show('care',this)">🧖 Self-Care</button>
+<button onclick="show('cycle',this)">🌸 Siklus</button>
 </div>
+<div id="home" class="page active">
+<div class="card"><h2>Hai, cantik! 💕</h2><p>Selamat datang di <b>LUNA</b>. Di sini kamu bisa curhat tanpa dihakimi, cek mood, nulis diary, dan rawat diri.</p></div>
+<div class="card"><h2>✨ Affirmasi Hari Ini</h2><p id="affirm">Kamu berharga, kamu cukup, dan kamu pantas bahagia.</p><button class="btn2" onclick="newAffirm()">Affirmasi Lain 💕</button></div>
+<div class="card"><h2>💡 Tips Hari Ini</h2><p>Minum air 8 gelas, jangan lupa makan, dan istirahat kalo capek. Kamu nggak harus sempurna kok.</p></div>
+</div>
+<div id="chat" class="page"><div class="card"><h2>💬 Curhat sama Luna</h2><div class="chatbox" id="chatbox"><div class="msg luna">Haii! Aku Luna 🌙 Cerita aja, aku dengerin kok.</div></div><input id="chatInput" placeholder="Tulis curhatan kamu..."><button class="btn" onclick="sendChat()">Kirim ke Luna 💕</button></div></div>
+<div id="mood" class="page"><div class="card"><h2>💖 Mood Kamu Hari Ini?</h2><div class="moodrow"><button onclick="setMood('😍 Seneng')">😍</button><button onclick="setMood('😊 Baik')">😊</button><button onclick="setMood('😐 Biasa')">😐</button><button onclick="setMood('😔 Sedih')">😔</button><button onclick="setMood('😤 Kesel')">😤</button><button onclick="setMood('😴 Capek')">😴</button></div><p id="moodResult"></p></div></div>
+<div id="diary" class="page"><div class="card"><h2>📔 Diary Rahasia</h2><textarea id="diaryText" rows="5" placeholder="Tulis apa aja di sini..."></textarea><button class="btn" onclick="saveDiary()">Simpan Diary 💕</button><p id="diarySaved"></p></div><div class="card"><h2>📖 Diary Kamu</h2><div id="diaryList"></div></div></div>
+<div id="care" class="page"><div class="card"><h2>🧖 Self-Care Checklist</h2><p><label><input type="checkbox"> Minum air putih</label></p><p><label><input type="checkbox"> Makan tepat waktu</label></p><p><label><input type="checkbox"> Skincare / Mandi</label></p><p><label><input type="checkbox"> Istirahat / Tidur cukup</label></p><p><label><input type="checkbox"> Jauh dari HP 30 menit</label></p></div></div>
+<div id="cycle" class="page"><div class="card"><h2>🌸 Tracker Siklus</h2><label>Tanggal Haid Terakhir</label><input type="date" id="lastDate"><label>Panjang Siklus (hari)</label><input type="number" id="cycleLen" value="28"><button class="btn" onclick="calcCycle()">Hitung Prediksi 💕</button><p id="cycleResult"></p></div></div>
+<script>
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+const affirms=["Kamu berharga, kamu cukup, dan kamu pantas bahagia.","Kamu nggak harus sempurna untuk dicintai.","Hari ini, kamu pilih bahagia versi kamu.","Kamu udah sejauh ini, itu hebat banget."];
+function newAffirm(){document.getElementById('affirm').innerText=affirms[Math.floor(Math.random()*affirms.length)]}
+function sendChat(){let inp=document.getElementById('chatInput');let t=inp.value.trim();if(!t)return;let box=document.getElementById('chatbox');box.innerHTML+='<div class="msg me">'+t+'</div>';inp.value='';let low=t.toLowerCase();let reply="Aku dengerin kok... Cerita lagi dong 💕";if(low.includes('sedih')||low.includes('capek'))reply="Peluk jauh dulu ya 🤗 Wajar kok ngerasa sedih. Kamu udah kuat banget.";else if(low.includes('seneng')||low.includes('bahagia'))reply="Yeayy ikut seneng dengernya! 😍 Ceritain dong apa yang bikin seneng?";else if(low.includes('kesel')||low.includes('marah'))reply="Wajar kok kesel. Tarik napas dulu ya, cerita aja ke aku.";else if(low.includes('hai')||low.includes('halo'))reply="Haii cantik! 🌙 Gimana hari kamu?";setTimeout(()=>{box.innerHTML+='<div class="msg luna">'+reply+'</div>';box.scrollTop=box.scrollHeight},600)}
+function setMood(m){document.getElementById('moodResult').innerText='Mood kamu: '+m+' - Makasih udah jujur ya 💕'}
+function saveDiary(){let t=document.getElementById('diaryText').value.trim();if(!t)return alert('Tulis dulu ya!');let arr=JSON.parse(localStorage.getItem('lunaDiary')||'[]');arr.unshift(new Date().toLocaleString('id-ID')+' - '+t);localStorage.setItem('lunaDiary',JSON.stringify(arr));document.getElementById('diaryText').value='';document.getElementById('diarySaved').innerText='Tersimpan! 💕';loadDiary()}
+function loadDiary(){let arr=JSON.parse(localStorage.getItem('lunaDiary')||'[]');document.getElementById('diaryList').innerHTML=arr.length?arr.map(x=>'<p style="background:#fff7fa;padding:10px;border-radius:10px">'+x+'</p>').join(''):'<p>Belum ada diary.</p>'}
+function calcCycle(){let d=document.getElementById('lastDate').value;let len=parseInt(document.getElementById('cycleLen').value)||28;if(!d)return alert('Isi tanggal dulu ya!');let date=new Date(d);date.setDate(date.getDate()+len);document.getElementById('cycleResult').innerHTML='<b>Prediksi haid berikutnya:</b> '+date.toLocaleDateString('id-ID')+' 💕'}
+loadDiary();
+</script>
 </body>
 </html>
