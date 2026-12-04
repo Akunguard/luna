@@ -24,6 +24,79 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #ffd0dd;border-ra
 </style>
 </head>
 <body>
+  <!-- SPLASH SCREEN LUNA - 6 DETIK -->
+<div id="splash">
+  <img src="luna-logo.png" class="splash-logo">
+  <h1 class="splash-text">Kamu nggak sendirian kok.</h1>
+  <p class="splash-sub">Luna di sini buat kamu.</p>
+  <div class="splash-loading"></div>
+</div>
+
+<style>
+  #splash{
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #FFF0F5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 9999;
+    padding: 20px;
+  }
+  .splash-logo{
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    animation: muncul 1s ease;
+  }
+  .splash-text{
+    font-family: sans-serif;
+    color: #FF69A6;
+    font-size: 22px;
+    margin: 20px 0 5px 0;
+  }
+  .splash-sub{
+    font-family: sans-serif;
+    color: #FF9EC7;
+    font-size: 15px;
+    margin: 0;
+  }
+  .splash-loading{
+    width: 120px;
+    height: 6px;
+    background: #FFD6E8;
+    border-radius: 20px;
+    margin-top: 25px;
+    overflow: hidden;
+  }
+  .splash-loading::after{
+    content: "";
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: #FF69A6;
+    border-radius: 20px;
+    animation: jalan 6s linear forwards;
+  }
+  @keyframes muncul{
+    from{ transform: scale(0.7); opacity: 0; }
+    to{ transform: scale(1); opacity: 1; }
+  }
+  @keyframes jalan{
+    from{ width: 0%; }
+    to{ width: 100%; }
+  }
+</style>
+
+<script>
+  setTimeout(function(){
+    document.getElementById('splash').style.display = 'none';
+  }, 6000); // 6000 = 6 detik
+</script>
+<!-- AKHIR SPLASH -->
 <header><h1>🌙 LUNA</h1><p>Teman Cewek - Curhat, Mood, Diary & Self-Care</p></header>
 <div class="tabs">
 <button class="active" onclick="show('home',this)">🏠 Home</button>
