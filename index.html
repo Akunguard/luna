@@ -139,29 +139,39 @@ loadDiary();
   <br><br>
   <audio id="playerLagu" controls style="width:100%"></audio>
 </div>
-  <!-- BONEKA MELAYANG -->
+  <!-- BONEKA MELAYANG + BUNYI -->
 <style>
 .boneka{
-  position:fixed; bottom:15px; z-index:999;
+  position:fixed; z-index:999;
   width:68px; height:68px; border-radius:50%;
   background:#fff; display:flex; align-items:center; justify-content:center;
   font-size:48px; box-shadow:0 6px 15px rgba(0,0,0,0.2);
-  border:3px solid #ffc0d9;
+  border:3px solid #ffc0d9; cursor:pointer;
   animation: melayang 2.5s ease-in-out infinite;
 }
-.panda-pos{ left:12px; }
-.beruang-pos{ right:12px; animation-delay:0.5s; }
-.bunga-pos{ left:50%; transform:translateX(-50%); width:45px; height:45px; font-size:28px; bottom:25px; }
+.panda-pos{ left:10px; top:45%; }
+.beruang-pos{ right:10px; top:45%; animation-delay:0.5s; }
+.bunga-pos{ left:50%; transform:translateX(-50%); width:45px; height:45px; font-size:28px; bottom:15px; top:auto; }
 @keyframes melayang{
   0%,100%{ transform: translateY(0px) rotate(-3deg); }
   50%{ transform: translateY(-12px) rotate(3deg); }
 }
 </style>
-<div class="boneka panda-pos">🐼</div>
-<div class="boneka beruang-pos">🐻‍❄️</div>
+<div class="boneka panda-pos" onclick="suaraPanda()">🐼</div>
+<div class="boneka beruang-pos" onclick="suaraBeruang()">🐻‍❄️</div>
 <div class="boneka bunga-pos">🌸</div>
-</div>
-<p style="text-align:center; font-size:13px; color:#ff8fb3; margin-top:2px;">Luna ditemenin Panda & Beruang 💕</p>
-<!-- SELESAI -->
+
+<script>
+function suaraPanda(){
+  let u = new SpeechSynthesisUtterance("Hai cantik! Semangat ya! Kamu hebat!");
+  u.lang = "id-ID"; u.pitch = 1.8; u.rate = 1.1;
+  speechSynthesis.speak(u);
+}
+function suaraBeruang(){
+  let u = new SpeechSynthesisUtterance("Peluk jauh buat kamu! Jangan sedih lagi ya!");
+  u.lang = "id-ID"; u.pitch = 1.5; u.rate = 1.1;
+  speechSynthesis.speak(u);
+}
+</script>
 </body>
 </html>
